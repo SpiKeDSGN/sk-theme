@@ -1,0 +1,12 @@
+[
+  {
+    "name": "SK THEME",
+    "description": "Leonida x Liquid Glass: pannelli in vetro, sfumature viola e arancione. CUSTOM BY SK",
+    "preview": "preview.png",
+    "readme": "README.md",
+    "usercss": "user.css",
+    "schemes": "color.ini",
+    "authors": [{ "name": "SK", "url": "https://www.instagram.com/trogumatteo_" }],
+    "tags": ["dark", "glass", "purple", "orange"]
+  }
+]

@@ -1,0 +1,208 @@
+/* ══════════════════════════════════════════════════════════
+   SK THEME — Leonida × Liquid Glass
+   Tema Spicetify · CUSTOM BY SK
+   Sfondo scuro con sfumature viola e arancione agli angoli in basso.
+   Versione leggera: niente blur sui pannelli grandi, niente
+   bordi che cambiano le misure, ridimensionamento intatto.
+   ══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Regolazioni rapide */
+  --sk-radius: 18px;          /* arrotondamento dei pannelli */
+  --sk-tint: .42;             /* opacità del vetro (0 = trasparente, 1 = pieno) */
+
+  --sk-ring: rgba(255, 255, 255, .14);
+  --sk-shine: rgba(255, 255, 255, .26);
+  --sk-glass:
+    linear-gradient(135deg, rgba(255,255,255,.11) 0%, rgba(255,255,255,.025) 40%, rgba(255,255,255,0) 62%, rgba(255,255,255,.05) 100%),
+    rgba(var(--spice-rgb-main), var(--sk-tint));
+  /* anello + riflesso fatti con ombre interne: non cambiano le dimensioni */
+  --sk-glass-shadow:
+    inset 0 0 0 1px var(--sk-ring),
+    inset 0 1px 0 var(--sk-shine);
+  --sk-accent: linear-gradient(90deg, var(--spice-button), var(--spice-button-active));
+}
+
+/* ─────────────── SFONDO: due sfumature agli angoli ─────────────── */
+html,
+body {
+  background:
+    radial-gradient(ellipse 60% 70% at 0% 100%, rgba(var(--spice-rgb-button), .85) 0%, rgba(var(--spice-rgb-button), .35) 35%, transparent 70%),
+    radial-gradient(ellipse 60% 70% at 100% 100%, rgba(var(--spice-rgb-button-active), .85) 0%, rgba(var(--spice-rgb-button-active), .35) 35%, transparent 70%),
+    var(--spice-sidebar) !important;
+}
+
+.Root,
+.Root__top-container,
+.Root__globalNav {
+  background: transparent !important;
+}
+
+/* ─────────────── PANNELLI IN VETRO ─────────────── */
+/* niente overflow:hidden e niente border: così le maniglie per
+   ridimensionare libreria e pannello destro restano utilizzabili */
+.Root__nav-bar,
+.Root__main-view,
+.Root__right-sidebar,
+.Root__now-playing-bar {
+  --background-base: transparent;
+  --background-tinted-base: rgba(255,255,255,.06);
+  --background-highlight: rgba(255,255,255,.10);
+  --background-press: rgba(255,255,255,.04);
+  background: var(--sk-glass) !important;
+  border-radius: var(--sk-radius) !important;
+  box-shadow: var(--sk-glass-shadow) !important;
+}
+
+.main-yourLibraryX-entryPoints,
+.main-yourLibraryX-library,
+.main-view-container,
+.main-nowPlayingBar-nowPlayingBar,
+.main-nowPlayingBar-container,
+.main-home-homeHeader,
+.main-actionBarBackground-background {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* il contenuto interno segue gli angoli del pannello */
+.Root__main-view > div,
+.main-view-container,
+.main-yourLibraryX-library,
+.main-yourLibraryX-entryPoints,
+.Root__right-sidebar aside,
+.Root__right-sidebar > div > div {
+  border-radius: var(--sk-radius) !important;
+}
+
+/* maniglie di ridimensionamento sempre sopra e cliccabili */
+.LayoutResizer__resize-bar,
+[class*="LayoutResizer"] {
+  z-index: 10 !important;
+  pointer-events: auto !important;
+}
+.LayoutResizer__resize-bar:hover {
+  background: linear-gradient(180deg, transparent, rgba(var(--spice-rgb-button-active), .6), transparent) !important;
+}
+
+/* barra in alto quando scorri */
+.main-topBar-background {
+  background-color: rgba(var(--spice-rgb-main), .55) !important;
+  background-image: none !important;
+}
+
+/* ricerca */
+.Root__globalNav input,
+form[role="search"] input {
+  background: rgba(255,255,255,.08) !important;
+  box-shadow: inset 0 0 0 1px var(--sk-ring), inset 0 1px 0 rgba(255,255,255,.16) !important;
+}
+
+/* ─────────────── HEADER PLAYLIST / ALBUM ─────────────── */
+.main-entityHeader-backgroundColor,
+.main-entityHeader-overlay,
+.main-actionBarBackground-background {
+  opacity: .35 !important;
+}
+
+.main-entityHeader-title h1 {
+  background: linear-gradient(90deg, var(--spice-text) 0%, var(--spice-selected-row) 40%, var(--spice-button) 75%, var(--spice-button-active) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.main-entityHeader-image {
+  border-radius: 14px !important;
+  box-shadow: 0 0 0 1px var(--sk-ring), 0 16px 40px rgba(0,0,0,.4) !important;
+}
+
+/* ─────────────── CARD ─────────────── */
+.main-card-card {
+  background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.02)) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.16);
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.main-card-card:hover {
+  background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(var(--spice-rgb-button), .10)) !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--spice-rgb-button), .55), inset 0 1px 0 rgba(255,255,255,.24);
+}
+.main-card-imageContainer img {
+  border-radius: 10px !important;
+}
+
+/* righe dei brani */
+.main-trackList-trackListRow {
+  border-radius: 10px !important;
+}
+.main-trackList-trackListRow:hover {
+  background: rgba(255,255,255,.07) !important;
+}
+.main-trackList-trackListRow[aria-selected="true"],
+.main-trackList-selected {
+  background: linear-gradient(90deg, rgba(var(--spice-rgb-button), .25), rgba(var(--spice-rgb-button-active), .10)) !important;
+}
+
+/* chip / filtri */
+button[role="checkbox"][aria-checked="true"] > span {
+  background: var(--sk-accent) !important;
+  color: #fff !important;
+}
+
+/* ─────────────── PULSANTI ─────────────── */
+button[data-testid="play-button"] > span,
+button[data-encore-id="buttonPrimary"] > span {
+  background: var(--sk-accent) !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45) !important;
+}
+button[data-testid="play-button"] svg,
+button[data-encore-id="buttonPrimary"] svg {
+  fill: #fff !important;
+}
+
+button[data-testid="control-button-playpause"] {
+  background: var(--sk-accent) !important;
+  color: #fff !important;
+}
+button[data-testid="control-button-playpause"] svg {
+  fill: #fff !important;
+}
+
+/* ─────────────── PLAYER ─────────────── */
+.main-nowPlayingWidget-coverArt img {
+  border-radius: 8px !important;
+}
+.progress-bar {
+  --fg-color: var(--spice-button-active) !important;
+  --bg-color: rgba(255,255,255,.18) !important;
+}
+.x-progressBar-fillColor {
+  background: var(--sk-accent) !important;
+}
+
+/* ─────────────── MENU E POPUP (blur solo qui: sono piccoli) ─────────────── */
+.main-contextMenu-menu,
+[data-tippy-root] [role="menu"] {
+  background: rgba(var(--spice-rgb-main-elevated), .92) !important;
+  backdrop-filter: blur(16px);
+  border-radius: 14px !important;
+  box-shadow: inset 0 0 0 1px var(--sk-ring), inset 0 1px 0 var(--sk-shine), 0 16px 40px rgba(0,0,0,.45) !important;
+}
+.main-contextMenu-menuItemButton {
+  border-radius: 8px !important;
+}
+.main-contextMenu-menuItemButton:hover {
+  background: rgba(var(--spice-rgb-button), .2) !important;
+}
+
+/* ─────────────── SCROLLBAR E SELEZIONE ─────────────── */
+.os-scrollbar-handle {
+  background: rgba(var(--spice-rgb-button), .55) !important;
+  border-radius: 99px !important;
+}
+::selection {
+  background: rgba(var(--spice-rgb-button), .45);
+  color: #fff;
+}
